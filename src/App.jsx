@@ -6,12 +6,10 @@ import NavBar from "./components/navbar.jsx"
 
 const App = () => {
   return (
-    <>
-      <div id="map">
-        <InteractiveMap />
-      </div>
+    <div id="map">
+      <InteractiveMap />
       <NavBar />
-    </>
+    </div>
   )
 }
 
