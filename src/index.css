@@ -1,4 +1,4 @@
-* {
+body {
   margin: 0;
 }
 
@@ -7,21 +7,21 @@
   height: 100vh;
 }
 
-#map {
-  position: relative;
-}
+/* #map { */
+/*   /* position: relative; */
+/* } */
 
 #navBar {
   display: flex;
   flex-wrap: wrap;
   position: absolute;
-  top: 0%;
-  left: 50%;
+  transform: translate(50%, 50%);
   z-index: 1000;
   padding: 0;
 }
 
 li {
+  list-style-type: none;
   max-width: 100px;
   min-width: 100px;
 }
