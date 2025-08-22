@@ -1,10 +1,6 @@
 import React from "react";
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
 
-function ZoomOnMarker() {
-  console.log("Toimii")
-}
-
 const InteractiveMap = () => {
   return (
     <MapContainer center={[61.470562, 21.801906]} zoom={13} scrollWheelZoom={true}>
@@ -12,7 +8,7 @@ const InteractiveMap = () => {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Marker position={[61.4702073992548, 21.801276010799267]} onClick={ZoomOnMarker()}>
+      <Marker position={[61.4702073992548, 21.801276010799267]}>
         <Popup>
           Raaka puu
         </Popup>
