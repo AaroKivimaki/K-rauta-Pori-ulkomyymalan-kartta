@@ -8,7 +8,7 @@ const InteractiveMap = () => {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Marker position={[61.4702073992548, 21.801276010799267]}>
+      <Marker id="ykkonen" position={[61.4702073992548, 21.801276010799267]}>
         <Popup>
           Raaka puu
         </Popup>

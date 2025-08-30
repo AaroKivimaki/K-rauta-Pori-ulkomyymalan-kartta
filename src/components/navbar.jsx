@@ -1,5 +1,3 @@
-import React from "react"
-
 function NavBar() {
   const zoom = (e) => {
     console.log(e)
