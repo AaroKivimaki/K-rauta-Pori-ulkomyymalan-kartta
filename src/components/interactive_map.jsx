@@ -1,18 +1,35 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
+import { useState } from "react"
 
 const InteractiveMap = () => {
+  const [puut, setPuut] = useState([])
+
+  useEffect(() => {
+    fetch('http://localhost:3000/')
+      .then(res => res.json())
+      .then(data => {
+        setPuut(data)
+      })
+  }, [])
+
   return (
-    <MapContainer center={[61.470562, 21.801906]} zoom={13} scrollWheelZoom={true}>
+    <MapContainer center={[61.470562, 21.801906]} zoom={17} scrollWheelZoom={true}>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Marker id="ykkonen" position={[61.4702073992548, 21.801276010799267]}>
+
+      <Marker position={[61.4702073992548, 21.801276010799267]}>
         <Popup>
-          Raaka puu
+          <ul>
+            {puut.map((puu) => (
+              <li key={puu.id}>Puu: {puu.puun_koko}, Saldo: {puu.saldo}</li>
+            ))}
+          </ul>
         </Popup>
       </Marker>
+
       <Marker position={[61.4707, 21.8023]}>
         <Popup>
           Halli
