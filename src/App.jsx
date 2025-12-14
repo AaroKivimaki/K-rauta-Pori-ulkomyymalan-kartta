@@ -1,7 +1,7 @@
 import React from "react"
 import InteractiveMap from "./components/interactive_map.jsx"
 
-const App = () => {
+function App() {
   return (
     <>
       <div id="map">
