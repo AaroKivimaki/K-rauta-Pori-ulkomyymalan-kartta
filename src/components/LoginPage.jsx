@@ -1,18 +1,47 @@
+import axios from "axios"
+import { useState } from "react"
+
 function LoginPage() {
+  const [user, setUser] = useState(null)
+  const [username, setUsername] = useState("")
+  const [password, setPassword] = useState("")
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    try {
+      const res = await axios.post("http://localhost:3000/login/", { username, password })
+      setUser(res.data)
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
   return (
-    <div className="loginPage">
-      <label>
-        Käyttäjänimi <br />
-        <input name="Käyttäjänimi" />
-      </label>
+    <div>
+      {user ? (<div>
+        Täällä voi muokata asioita
+      </div>) : (
+        <div>
+          <form onSubmit={handleSubmit} className="loginPage">
+            <label>
+              Käyttäjänimi <br />
+              <input name="Käyttäjänimi" type="text" onChange={(e) => {
+                setUsername(e.target.value)
+              }} />
+            </label>
 
-      <label>
-        Salasana <br />
-        <input name="Salasana" />
-      </label>
+            <label>
+              Salasana <br />
+              <input name="Salasana" type="text" onChange={(e) => {
+                setPassword(e.target.value)
+              }} />
+            </label>
 
-      <button>Kirjaudu</button>
-    </div>
+            <button type="submit">Kirjaudu</button>
+          </form>
+        </div>
+      )}
+    </div >
   )
 }
 
