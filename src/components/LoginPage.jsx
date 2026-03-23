@@ -5,6 +5,7 @@ function LoginPage() {
   const [user, setUser] = useState(null)
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
+  const [changeAmount, setChangeAmount] = useState("")
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -16,31 +17,47 @@ function LoginPage() {
     }
   }
 
+  const changeProductAmount = async () => {
+
+  }
+
   return (
     <div>
       {user ? (<div>
-        Täällä voi muokata asioita
-      </div>) : (
         <div>
-          <form onSubmit={handleSubmit} className="loginPage">
-            <label>
-              Käyttäjänimi <br />
-              <input name="Käyttäjänimi" type="text" onChange={(e) => {
-                setUsername(e.target.value)
-              }} />
-            </label>
-
-            <label>
-              Salasana <br />
-              <input name="Salasana" type="text" onChange={(e) => {
-                setPassword(e.target.value)
-              }} />
-            </label>
-
-            <button type="submit">Kirjaudu</button>
-          </form>
+          Täällä voi muokata asioita
         </div>
-      )}
+
+        <label>Muokkaa tuotteiden saldoa</label>
+        <input name="Vaihda" onClick={(e) => {
+          setChangeAmount(e.target.value)
+        }} />
+        <button onClick={changeProductAmount()}></button>
+      </div>)
+
+        :
+
+        (
+          <div>
+            <form onSubmit={handleSubmit} className="loginPage">
+              <label>
+                Käyttäjänimi <br />
+                <input name="Käyttäjänimi" type="text" onChange={(e) => {
+                  setUsername(e.target.value)
+                }} />
+              </label>
+
+              <label>
+                Salasana <br />
+                <input name="Salasana" type="text" onChange={(e) => {
+                  setPassword(e.target.value)
+                }} />
+              </label>
+
+              <button type="submit">Kirjaudu</button>
+            </form>
+          </div>
+        )}
     </div >
   )
 }
