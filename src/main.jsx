@@ -6,7 +6,6 @@ import App from './App.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import InteractiveMap from './components/interactive_map.jsx'
 import LoginPage from './components/LoginPage.jsx'
-import Dashboard from './components/Dashboard.jsx'
 
 const router = createBrowserRouter([
   {
@@ -14,13 +13,13 @@ const router = createBrowserRouter([
     element: <InteractiveMap />,
   },
   {
-    path: "/login",
+    path: "/dashboard",
     element: <LoginPage />
   },
-  {
-    path: "/dashboard",
-    element: <Dashboard />
-  }
+  // {
+  //   path: "/dashboard",
+  //   element: <Dashboard />
+  // }
 ])
 
 createRoot(document.getElementById('root')).render(
