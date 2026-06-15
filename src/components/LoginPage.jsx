@@ -6,7 +6,6 @@ function LoginPage() {
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [changeInventoryAmountTo, setChangeInventoryAmountTo] = useState("")
-  const [product, setProduct] = useState("")
   const [idNumber, setIdNumber] = useState("")
 
   const handleSubmit = async (e) => {
@@ -20,10 +19,9 @@ function LoginPage() {
   }
 
   const changeProductAmount = async () => {
-
-    console.log(idNumber)
     try {
-      await axios.post("http://localhost:3000/query/", { product, changeInventoryAmountTo, idNumber })
+      console.log(idNumber)
+      await axios.put(`http://localhost:3000/update/${idNumber}`, { changeInventoryAmountTo })
     } catch (err) {
       console.log(err)
     }
@@ -33,21 +31,17 @@ function LoginPage() {
     <div>
       {user ? (<div>
         <div>
-          Täytä molemmat kentät, jotta kaikki toimisi oikein!
+          Täytä kaikki kentät, jotta kaikki toimisi oikein!
         </div>
 
         <label>Anna tuotteen id numero</label>
-        <input name="TuoteId" onClick={(e) => {
+        <input name="TuoteId" onChange={(e) => {
           setIdNumber(e.target.value)
-        }} />
-
-        <label>Anna muokattavan tuotteen nimi</label>
-        <input name="TuoteNimi" onClick={(e) => {
-          setProduct(e.target.value)
+          console.log(idNumber)
         }} />
 
         <label>Muokkaa tuotteen saldoa</label>
-        <input name="TuoteSaldo" onClick={(e) => {
+        <input name="TuoteSaldo" onChange={(e) => {
           setChangeInventoryAmountTo(e.target.value)
         }} />
 
