@@ -1,5 +1,5 @@
 import axios from "axios"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 function LoginPage() {
   const [user, setUser] = useState(null)
@@ -7,6 +7,7 @@ function LoginPage() {
   const [password, setPassword] = useState("")
   const [changeInventoryAmountTo, setChangeInventoryAmountTo] = useState("")
   const [idNumber, setIdNumber] = useState("")
+  const [puut, setPuut] = useState([])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -27,6 +28,12 @@ function LoginPage() {
     }
   }
 
+  useEffect(() => {
+    axios.get('http://localhost:3000/puut')
+      .then(response => { setPuut(response.data), console.log(response) })
+      .catch((err) => console.log(err))
+  }, [])
+
   return (
     <div>
       {user ? (<div>
@@ -46,6 +53,12 @@ function LoginPage() {
         }} />
 
         <button onClick={changeProductAmount}>Lisää</button>
+
+        <ul>
+          {puut.map((puu) => (
+            <li className="tuotteet" key={puu.id}>ID: {puu.id} <br /> Puu: {puu.puun_koko} Saldo: {puu.saldo}</li>
+          ))}
+        </ul>
       </div>)
 
         :

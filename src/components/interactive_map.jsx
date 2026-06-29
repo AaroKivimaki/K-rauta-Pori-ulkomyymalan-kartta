@@ -6,7 +6,7 @@ const InteractiveMap = () => {
   const [puut, setPuut] = useState([])
 
   useEffect(() => {
-    fetch('http://localhost:3000/')
+    fetch('http://localhost:3000/puut')
       .then(res => res.json())
       .then(data => {
         setPuut(data)
@@ -22,19 +22,17 @@ const InteractiveMap = () => {
 
       <Marker position={[61.4702073992548, 21.801276010799267]}>
         <Popup>
+          <h3>
+            Höylätyt puutavarat
+          </h3>
           <ul>
             {puut.map((puu) => (
-              <li key={puu.id}>Puu: {puu.puun_koko}, Saldo: {puu.saldo}</li>
+              <li key={puu.id}>Tuote: {puu.puun_koko}, Varastossa: {puu.saldo}kpl</li>
             ))}
           </ul>
         </Popup>
       </Marker>
 
-      <Marker position={[61.4707, 21.8023]}>
-        <Popup>
-          Halli
-        </Popup>
-      </Marker>
       <Marker position={[61.4702750830445, 21.80149975385052]}>
         <Popup>
           Kestopuu 48x
@@ -48,11 +46,6 @@ const InteractiveMap = () => {
       <Marker position={[61.47042661412424, 21.801190663435285]}>
         <Popup>
           Villa
-        </Popup>
-      </Marker>
-      <Marker position={[61.470362299177836, 21.801001002626442]}>
-        <Popup>
-          Erikoisvilla
         </Popup>
       </Marker>
     </MapContainer>

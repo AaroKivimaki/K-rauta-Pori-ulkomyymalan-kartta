@@ -29,3 +29,10 @@ ul {
 .loginPage label {
   text-align: center;
 }
+
+.tuotteet {
+  border: 1px solid black;
+  padding: 4px;
+  margin: 8px;
+  width: 10vw;
+}
