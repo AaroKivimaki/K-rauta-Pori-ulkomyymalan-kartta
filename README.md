@@ -1,12 +1,13 @@
-# React + Vite
+# K-rauta Porin interaktiivinen kartta
+## Huomautus!
+Verkkosivulla ei ole käytetty mitään oikeaa Porin K-raudan tai ylipäätänsä Keskoon liittyviä tietoja esim. tuotetietoja, tuotteiden saldomääriä ja muita.
+Tällä hetkellä kaikki tiedot ovat päästä tekaistuja ja kauppiaalta on kysytty lupa tämän projektin julkaisemiseen.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Verkkosivun ominaisuuksia
+* Katso tuotteiden paikat ulkomyymälästä
+* Tarkastele kuinka paljon kyseistä tuottetta löytyy tällä hetkellä
+* Muuta tuotteiden varasto määriä huom. järjestelmänvalvojan ominaisuus
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Mistä idea syntyi
+Jotkut henkilöt suunnittelevat kauppareissua vähän aikaisemmin ennen kauppaan menoa ja yhtenä asiana jota he suunnittelevat on, että mistä tarvittavia tuotteita löytyy. Ainakin siis rautakauppoihin koskien. </br>
+Monille ihmisille varsinkin ulkomyymälään saapuessa tulee sellainen tunne, että missä päin nyt kaikkia tavaroita on ja minne päin täällä nyt täytyisi ajaa. Verkkosivun avulla näkee jo ennen kauppaan tuloa mistä päin tavaraa löytyy.
