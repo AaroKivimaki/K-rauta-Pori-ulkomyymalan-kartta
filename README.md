@@ -1,20 +1,17 @@
-# K-rauta Porin interaktiivinen kartta
-## Huomautus!
-Verkkosivulla ei ole käytetty mitään oikeaa Porin K-raudan tai ylipäätänsä Keskoon liittyviä tietoja esim. tuotetietoja, tuotteiden saldomääriä ja muita.
-Tällä hetkellä kaikki tiedot ovat päästä tekaistuja ja kauppiaalta on kysytty lupa tämän projektin julkaisemiseen.
+# K-Rauta Porin ulkomyymälän kartta
 
-## Käytetty teknologia
-* React
-* Kartta tehty Leafletin avulla
+Työskentelen K-Rauta Porin ulkomyymälässä, jossa asiakkaat kysyvät usein, mistä jokin tuote löytyy. Siitä sain idean karttaan, josta asiakas voisi katsoa tuotteen sijainnin jo ennen kauppaan tuloa.
 
-## Verkkosivun ominaisuuksia
-* Katso tuotteiden paikat ulkomyymälästä
-* Tarkastele kuinka paljon kyseistä tuottetta löytyy tällä hetkellä
-* Muuta tuotteiden varasto määriä huom. järjestelmänvalvojan ominaisuus
+Tein ideasta omana projektinani prototyypin Reactilla ja Leafletillä. Kartan tuote- ja saldotiedot ovat kuvitteellisia. Prototyyppi on erillään kaupan järjestelmistä, ja projekti on julkaistu kauppiaan luvalla.
 
-## Mistä idea syntyi
-Jotkut henkilöt suunnittelevat kauppareissua vähän aikaisemmin ennen kauppaan menoa ja yhtenä asiana jota he suunnittelevat on, että mistä tarvittavia tuotteita löytyy. Ainakin siis rautakauppoihin koskien. </br>
-Monille ihmisille varsinkin ulkomyymälään saapuessa tulee sellainen tunne, että missä päin nyt kaikkia tavaroita on ja minne päin täällä nyt täytyisi ajaa. Verkkosivun avulla näkee jo ennen kauppaan tuloa mistä päin tavaraa löytyy.
+<!-- Lisää tähän kuvakaappaus kartasta, kun yhden tuotteen tiedot ovat auki. -->
 
-## Linkki backendiin
-Tämä on verkkosivun frontend repo ja seuraavasta linkistä pääsee backend repoon: https://github.com/AaroKivimaki/K-rauta-Pori-ulkomyymalan-kartta-backend
+## Kartan käyttö
+
+Karttamerkkiä painamalla näkee kyseisen paikan tuotteet ja varastosaldon. Ylläpitonäkymässä voi myös muuttaa tuotteen saldoa.
+
+## Toteutus
+
+Tässä repossa on sovelluksen käyttöliittymä. Toteutin kartan Leafletillä ja tuotetietojen näyttämisen Reactilla. Käyttöliittymä hakee tiedot REST-rajapinnasta ja lähettää saldomuutokset samaan rajapintaan tallennettaviksi.
+
+[Projektin backend GitHubissa](https://github.com/AaroKivimaki/K-rauta-Pori-ulkomyymalan-kartta-backend)
