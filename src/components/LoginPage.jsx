@@ -1,91 +1,165 @@
-import axios from "axios"
-import { useState, useEffect } from "react"
+import axios from "axios";
+import { useState, useEffect } from "react";
 
 function LoginPage() {
-  const [user, setUser] = useState(null)
-  const [username, setUsername] = useState("")
-  const [password, setPassword] = useState("")
-  const [changeInventoryAmountTo, setChangeInventoryAmountTo] = useState("")
-  const [idNumber, setIdNumber] = useState("")
-  const [puut, setPuut] = useState([])
+  const [user, setUser] = useState(null);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [puut, setPuut] = useState([]);
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    try {
-      const res = await axios.post("http://localhost:3000/login/", { username, password })
-      setUser(res.data)
-    } catch (err) {
-      console.log(err)
-    }
-  }
+    e.preventDefault();
 
-  const changeProductAmount = async () => {
     try {
-      console.log(idNumber)
-      await axios.put(`http://localhost:3000/update/${idNumber}`, { changeInventoryAmountTo })
+      const res = await axios.post("http://localhost:3000/login/", {
+        username,
+        password,
+      });
+
+      setUser(res.data);
     } catch (err) {
-      console.log(err)
+      console.error(err);
+      alert("Kirjautuminen epäonnistui.");
     }
-  }
+  };
+
+  const changeProductAmount = async (e, id) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const newAmount = Number(form.elements.saldo.value);
+
+    try {
+      await axios.put(`http://localhost:3000/update/${id}`, {
+        changeInventoryAmountTo: newAmount,
+      });
+
+      setPuut((previousPuut) =>
+        previousPuut.map((puu) =>
+          puu.id === id ? { ...puu, saldo: newAmount } : puu,
+        ),
+      );
+
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      alert("Saldon päivittäminen epäonnistui.");
+    }
+  };
 
   useEffect(() => {
-    axios.get('http://localhost:3000/puut')
-      .then(response => { setPuut(response.data), console.log(response) })
-      .catch((err) => console.log(err))
-  }, [])
+    axios
+      .get("http://localhost:3000/puut")
+      .then((response) => {
+        (setPuut(response.data), console.log(response));
+      })
+      .catch((err) => console.log(err));
+  }, []);
 
   return (
-    <div>
-      {user ? (<div>
-        <div>
-          Täytä kaikki kentät, jotta kaikki toimisi oikein!
+    <div className="adminPage">
+      {user ? (
+        <main className="dashboard">
+          <header className="dashboardHeader">
+            <div>
+              <span className="subtitle">K-Rauta Pori</span>
+              <h1>Varastonhallinta</h1>
+            </div>
+
+            <button className="logoutButton" onClick={() => setUser(null)}>
+              Kirjaudu ulos
+            </button>
+          </header>
+
+          <section className="inventory">
+            <h2>Höylätyt puutavarat</h2>
+
+            <div className="tableContainer">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Tuotteen mitat</th>
+                    <th>Varastossa</th>
+                    <th>Muokkaa saldoa</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {puut.map((puu) => (
+                    <tr key={puu.id}>
+                      <td>#{puu.id}</td>
+
+                      <td className="productName">
+                        {puu.puun_koko.replace(/x/gi, " × ")} mm
+                      </td>
+
+                      <td>
+                        <span className="stockBadge">{puu.saldo} kpl</span>
+                      </td>
+
+                      <td>
+                        <form
+                          className="updateForm"
+                          onSubmit={(e) => changeProductAmount(e, puu.id)}
+                        >
+                          <input
+                            type="number"
+                            name="saldo"
+                            placeholder="Uusi saldo"
+                            aria-label={`Uusi saldo tuotteelle ${puu.puun_koko}`}
+                            min="0"
+                            step="1"
+                            required
+                          />
+
+                          <button type="submit">Tallenna</button>
+                        </form>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      ) : (
+        <div className="loginContainer">
+          <form onSubmit={handleSubmit} className="loginPage">
+            <div className="loginHeader">
+              <span className="subtitle">K-Rauta Pori</span>
+              <h1>Varastonhallinta</h1>
+              <p>Kirjaudu ylläpitoon</p>
+            </div>
+
+            <label>
+              Käyttäjänimi
+              <input
+                type="text"
+                placeholder="Syötä käyttäjänimi"
+                autoComplete="username"
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+            </label>
+
+            <label>
+              Salasana
+              <input
+                type="password"
+                placeholder="Syötä salasana"
+                autoComplete="current-password"
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </label>
+
+            <button type="submit">Kirjaudu sisään</button>
+          </form>
         </div>
-
-        <label>Anna tuotteen id numero</label>
-        <input name="TuoteId" onChange={(e) => {
-          setIdNumber(e.target.value)
-          console.log(idNumber)
-        }} />
-
-        <label>Muokkaa tuotteen saldoa</label>
-        <input name="TuoteSaldo" onChange={(e) => {
-          setChangeInventoryAmountTo(e.target.value)
-        }} />
-
-        <button onClick={changeProductAmount}>Lisää</button>
-
-        <ul>
-          {puut.map((puu) => (
-            <li className="tuotteet" key={puu.id}>ID: {puu.id} <br /> Puu: {puu.puun_koko} Saldo: {puu.saldo}</li>
-          ))}
-        </ul>
-      </div>)
-
-        :
-
-        (
-          <div>
-            <form onSubmit={handleSubmit} className="loginPage">
-              <label>
-                Käyttäjänimi <br />
-                <input name="Käyttäjänimi" type="text" onChange={(e) => {
-                  setUsername(e.target.value)
-                }} />
-              </label>
-
-              <label>
-                Salasana <br />
-                <input name="Salasana" type="text" onChange={(e) => {
-                  setPassword(e.target.value)
-                }} />
-              </label>
-
-              <button type="submit">Kirjaudu</button>
-            </form>
-          </div>
-        )}
-    </div >
-  )
+      )}
+    </div>
+  );
 }
 
-export default LoginPage
+export default LoginPage;

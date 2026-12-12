@@ -18,21 +18,300 @@ ul {
   padding: 0;
 }
 
+.adminPage {
+  min-height: 100vh;
+  background-color: #f3f5f8;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172b45;
+}
+
+.adminPage * {
+  box-sizing: border-box;
+}
+
+.adminPage h1,
+.adminPage h2,
+.adminPage p {
+  margin: 0;
+}
+
+.adminPage h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.subtitle {
+  display: block;
+  color: #b94700;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+.adminPage input {
+  padding: 12px 14px;
+  border: 1px solid #cdd5df;
+  border-radius: 7px;
+  font-size: 14px;
+  background-color: white;
+  transition: 0.2s;
+}
+
+.adminPage input:focus {
+  outline: none;
+  border-color: #ed6b16;
+  box-shadow: 0 0 0 3px rgba(237, 107, 22, 0.15);
+}
+
+.adminPage button {
+  background-color: #172b45;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.adminPage button:hover {
+  background-color: #29496e;
+}
+
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
 .loginPage {
-  height: 100vh;
+  width: 100%;
+  max-width: 400px;
+  background-color: white;
+  padding: 40px;
+  border-radius: 14px;
+  border-top: 5px solid #ed6b16;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  gap: 22px;
+}
+
+.loginHeader {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.loginHeader p {
+  color: #64748b;
+  font-size: 15px;
+  margin-top: 8px;
 }
 
 .loginPage label {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.tuotteet {
-  border: 1px solid black;
+.loginPage button {
+  margin-top: 5px;
+  padding: 15px;
+}
+
+.dashboard {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 60px 30px;
+}
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 20px;
+}
+
+.adminPage .logoutButton {
+  background-color: white;
+  color: #172b45;
+  border: 1px solid #cdd5df;
+}
+
+.adminPage .logoutButton:hover {
+  background-color: #e8edf3;
+}
+
+.inventory {
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.inventory h2 {
+  padding: 24px;
+  font-size: 20px;
+}
+
+.tableContainer {
+  overflow-x: auto;
+}
+
+.inventory table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inventory th {
+  background-color: #172b45;
+  color: white;
+  padding: 16px 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inventory td {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e8edf3;
+  font-size: 15px;
+}
+
+.inventory tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.inventory tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.productName {
+  font-weight: 600;
+}
+
+.stockBadge {
+  display: inline-block;
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.updateForm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.updateForm input {
+  width: 120px;
+}
+
+.updateForm button {
+  background-color: #bf4b00;
+}
+
+.updateForm button:hover {
+  background-color: #a13e00;
+}
+
+@media (max-width: 700px) {
+  .dashboard {
+    padding: 30px 16px;
+  }
+
+  .dashboardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .loginPage {
+    padding: 28px;
+  }
+
+  .inventory td,
+  .inventory th {
+    padding: 14px;
+  }
+}
+
+.productPopup {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172b45;
   padding: 4px;
-  margin: 8px;
-  width: 10vw;
+}
+
+.productPopup h3 {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #ed6b16;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.popupHeader {
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.popupProduct {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e8edf3;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.popupProduct:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.popupStock {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inStock {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.lowStock {
+  background-color: #ffedd5;
+  color: #9a3412;
+}
+
+.outOfStock {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
 }
