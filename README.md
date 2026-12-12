@@ -10,7 +10,7 @@ Tein ideasta omana projektinani prototyypin Reactilla ja Leafletillä. Kartan tu
 
 Karttamerkkiä painamalla näkee kyseisen paikan tuotteet ja varastosaldon. Ylläpitonäkymässä voi myös muuttaa tuotteen saldoa.
 
-<img width="1084" height="561" alt="image" src="https://github.com/user-attachments/assets/f314fb3f-3595-4435-8861-782b9ab9b8ef" />
+<img width="1085" height="516" alt="image" src="https://github.com/user-attachments/assets/29b1c8b5-6407-4dc7-b3ad-0d1ab3a63c9f" />
 
 ## Toteutus
 
