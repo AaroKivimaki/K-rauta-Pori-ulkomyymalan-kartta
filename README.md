@@ -4,11 +4,13 @@ Työskentelen K-Rauta Porin ulkomyymälässä, jossa asiakkaat kysyvät usein, m
 
 Tein ideasta omana projektinani prototyypin Reactilla ja Leafletillä. Kartan tuote- ja saldotiedot ovat kuvitteellisia. Prototyyppi on erillään kaupan järjestelmistä, ja projekti on julkaistu kauppiaan luvalla.
 
-<!-- Lisää tähän kuvakaappaus kartasta, kun yhden tuotteen tiedot ovat auki. -->
+<img width="1090" height="684" alt="image" src="https://github.com/user-attachments/assets/bf84a82c-c830-44ca-9eeb-edf05b6561f4" />
 
 ## Kartan käyttö
 
 Karttamerkkiä painamalla näkee kyseisen paikan tuotteet ja varastosaldon. Ylläpitonäkymässä voi myös muuttaa tuotteen saldoa.
+
+<img width="1084" height="561" alt="image" src="https://github.com/user-attachments/assets/f314fb3f-3595-4435-8861-782b9ab9b8ef" />
 
 ## Toteutus
 
