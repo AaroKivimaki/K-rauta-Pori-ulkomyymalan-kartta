@@ -95,7 +95,17 @@ function LoginPage() {
                       </td>
 
                       <td>
-                        <span className="stockBadge">{puu.saldo} kpl</span>
+                        <span
+                          className={`stockBadge ${
+                            Number(puu.saldo) === 0
+                              ? "outOfStock"
+                              : puu.saldo < 10
+                                ? "lowStock"
+                                : "inStock"
+                          }`}
+                        >
+                          {puu.saldo} kpl
+                        </span>
                       </td>
 
                       <td>
